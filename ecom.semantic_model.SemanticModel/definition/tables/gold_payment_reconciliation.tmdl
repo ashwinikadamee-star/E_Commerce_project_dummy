@@ -1,0 +1,124 @@
+table gold_payment_reconciliation
+	lineageTag: 01e36752-2804-4fcf-8a41-399ba4c2454f
+	sourceLineageTag: [gold].[gold_payment_reconciliation]
+
+	column processor
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: e98f7212-79c6-4c76-9b94-2ef9083e01d2
+		sourceLineageTag: processor
+		summarizeBy: none
+		sourceColumn: processor
+
+		annotation SummarizationSetBy = Automatic
+
+	column processor_txn_id
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: cef85afe-84cf-42b3-b779-ff4e7ac1aa8e
+		sourceLineageTag: processor_txn_id
+		summarizeBy: none
+		sourceColumn: processor_txn_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 096257f4-a856-41b4-a1dd-bf6be332e217
+		sourceLineageTag: currency_code
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_amount
+		dataType: double
+		sourceProviderType: decimal(38, 18)
+		lineageTag: 72f4c580-bc1b-4b10-be45-5945c3d3b556
+		sourceLineageTag: payment_amount
+		summarizeBy: sum
+		sourceColumn: payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column settlement_amount
+		dataType: double
+		sourceProviderType: decimal(38, 18)
+		lineageTag: 0612f44c-e92f-4fb1-9fff-07cf1827c7b3
+		sourceLineageTag: settlement_amount
+		summarizeBy: sum
+		sourceColumn: settlement_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_fee
+		dataType: double
+		sourceProviderType: decimal(38, 18)
+		lineageTag: 9ad10340-6fd0-49a9-9a42-af0eefc1736b
+		sourceLineageTag: total_fee
+		summarizeBy: sum
+		sourceColumn: total_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_settlement_amount
+		dataType: double
+		sourceProviderType: decimal(38, 18)
+		lineageTag: 6e9b9655-ed8f-4f06-baca-c4be2b650543
+		sourceLineageTag: net_settlement_amount
+		summarizeBy: sum
+		sourceColumn: net_settlement_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference_amount
+		dataType: double
+		sourceProviderType: decimal(24, 2)
+		lineageTag: c0148622-6b19-4ec2-9c71-2c5987560964
+		sourceLineageTag: difference_amount
+		summarizeBy: sum
+		sourceColumn: difference_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reconciliation_status
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 01c41fcf-8231-4720-8d56-8a46238cced2
+		sourceLineageTag: reconciliation_status
+		summarizeBy: none
+		sourceColumn: reconciliation_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_processed_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 6fc9963a-39a5-474e-8006-5f95cfb5be97
+		sourceLineageTag: _gold_processed_at
+		summarizeBy: none
+		sourceColumn: _gold_processed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_payment_reconciliation = entity
+		mode: directLake
+		source
+			entityName: gold_payment_reconciliation
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

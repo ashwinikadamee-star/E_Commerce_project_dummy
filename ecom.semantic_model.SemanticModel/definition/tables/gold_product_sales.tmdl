@@ -1,0 +1,122 @@
+table gold_product_sales
+	lineageTag: 610fc1f9-157a-4c37-a42b-44f82360cc95
+	sourceLineageTag: [gold].[gold_product_sales]
+
+	column product_id
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: ed2f675d-4a09-4bd0-84e9-2e711ff9e7fd
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 3485c226-b8fe-47ea-86d3-d42cacb50325
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 8eb561a1-dd25-4abf-9d00-3f2bd1413a35
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 6a4c2352-0546-4267-8b9d-48cdd5bce580
+		sourceLineageTag: currency_code
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 11fd6062-0590-4783-bb2f-d623f7315d6d
+		sourceLineageTag: total_orders
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_quantity_sold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 79843d54-5ec0-4e0e-b82f-2adda31897f2
+		sourceLineageTag: total_quantity_sold
+		summarizeBy: sum
+		sourceColumn: total_quantity_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: double
+		sourceProviderType: decimal(34, 2)
+		lineageTag: b2fc4925-6150-4d90-8c00-c8c225fd38c5
+		sourceLineageTag: gross_sales
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_discount
+		dataType: double
+		sourceProviderType: decimal(23, 2)
+		lineageTag: 9c1631a5-fe28-406e-ae7e-f88bf01da0be
+		sourceLineageTag: total_discount
+		summarizeBy: sum
+		sourceColumn: total_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_product_sales
+		dataType: double
+		sourceProviderType: decimal(35, 2)
+		lineageTag: 849564e4-0b8a-4f6c-a40f-b00ede2e8175
+		sourceLineageTag: net_product_sales
+		summarizeBy: sum
+		sourceColumn: net_product_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _gold_processed_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: e839086e-7d0c-4407-ab7b-ad8d9efd2acd
+		sourceLineageTag: _gold_processed_at
+		summarizeBy: none
+		sourceColumn: _gold_processed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_product_sales = entity
+		mode: directLake
+		source
+			entityName: gold_product_sales
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

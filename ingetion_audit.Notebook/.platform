@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "ingetion_audit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fa6418a6-d9fe-9920-4a42-77d207625e3a"
+  }
+}

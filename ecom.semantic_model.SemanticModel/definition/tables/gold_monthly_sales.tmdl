@@ -1,0 +1,90 @@
+table gold_monthly_sales
+	lineageTag: 192faf4b-6614-4dbc-9172-e79237665e65
+	sourceLineageTag: [gold].[gold_monthly_sales]
+
+	column sales_month
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 4dabf0f3-20c0-4679-ad95-e67b37c098b0
+		sourceLineageTag: sales_month
+		summarizeBy: none
+		sourceColumn: sales_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 8cd30d50-abaa-40c9-a43e-1f2ccace2471
+		sourceLineageTag: currency_code
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c254e751-1348-4aaa-8ec7-bdad2bc314ef
+		sourceLineageTag: total_orders
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_customers
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 60601bc5-af0f-4f43-b621-43a5a488cd5d
+		sourceLineageTag: total_customers
+		summarizeBy: sum
+		sourceColumn: total_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_sales
+		dataType: double
+		sourceProviderType: decimal(23, 2)
+		lineageTag: 6974fa86-897f-491f-95ba-a43548462d21
+		sourceLineageTag: total_sales
+		summarizeBy: sum
+		sourceColumn: total_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value
+		dataType: double
+		sourceProviderType: decimal(19, 2)
+		lineageTag: 3bf46cd8-59ca-4187-891b-40ae5216e039
+		sourceLineageTag: avg_order_value
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _gold_processed_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 967431b9-fad2-4f3a-98cc-cb85925b5de8
+		sourceLineageTag: _gold_processed_at
+		summarizeBy: none
+		sourceColumn: _gold_processed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_monthly_sales = entity
+		mode: directLake
+		source
+			entityName: gold_monthly_sales
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

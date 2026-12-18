@@ -1,0 +1,275 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@activity('Gatetables').output.value\n",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "MySqlSource",
+                  "query": {
+                    "value": "@concat('SELECT * FROM `', item().source_schema, '`.`', item().source_table, '`')",
+                    "type": "Expression"
+                  },
+                  "datasetSettings": {
+                    "type": "MySqlTable",
+                    "schema": [],
+                    "externalReferences": {
+                      "connection": "4469306d-8ca8-4282-b0ae-56ab00be62c3"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "ParquetSink",
+                  "formatSettings": {
+                    "type": "ParquetWriteSettings",
+                    "enableVertiParquet": true
+                  },
+                  "storeSettings": {
+                    "type": "AzureBlobStorageWriteSettings"
+                  },
+                  "datasetSettings": {
+                    "type": "Parquet",
+                    "typeProperties": {
+                      "location": {
+                        "type": "AzureBlobStorageLocation",
+                        "container": {
+                          "value": "bronze",
+                          "type": "Expression"
+                        },
+                        "folderPath": {
+                          "value": "@concat('mysql/run_id-',pipeline().RunId)",
+                          "type": "Expression"
+                        },
+                        "fileName": {
+                          "value": "@concat(item().source_table, '.parquet')",
+                          "type": "Expression"
+                        }
+                      },
+                      "compressionCodec": "snappy"
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "Eccomerce_Lakehouse",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "007323ca-71e5-a435-483d-cadbcccb5b96",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Files"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": true,
+                    "treatBooleanAsNumber": false
+                  }
+                },
+                "enableStaging": false
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Copydata1",
+              "dependsOn": []
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "fa6418a6-d9fe-9920-4a42-77d207625e3a",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "run_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "source_schema": {
+                    "value": {
+                      "value": "@item().source_schema",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "source_table": {
+                    "value": {
+                      "value": "@item().source_table",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "rows_read": {
+                    "value": {
+                      "value": "@string(activity('Copydata1').output.rowsRead)",
+                      "type": "Expression"
+                    },
+                    "type": "int"
+                  },
+                  "rows_copied": {
+                    "value": {
+                      "value": "@string(activity('Copydata1').output.rowsCopied)",
+                      "type": "Expression"
+                    },
+                    "type": "int"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "audit log_nb",
+              "dependsOn": [
+                {
+                  "activity": "Copydata1",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "name": "Foreach",
+        "dependsOn": [
+          {
+            "activity": "Gatetables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "MySqlSource",
+            "query": {
+              "value": "SELECT \n    TABLE_SCHEMA AS source_schema, \n    TABLE_NAME AS source_table\nFROM information_schema.TABLES\nWHERE TABLE_SCHEMA = 'ecommerce'\n  AND TABLE_TYPE = 'BASE TABLE'\n  AND TABLE_NAME IN (\n      'customers', 'products', 'orders', 'order_items', 'shipments',\n      'shipment_items', 'payments', 'settlement_lines', 'return_items', 'inventory_daily'\n  )\nORDER BY TABLE_NAME;\n",
+              "type": "Expression"
+            }
+          },
+          "datasetSettings": {
+            "type": "MySqlTable",
+            "schema": [],
+            "externalReferences": {
+              "connection": "4469306d-8ca8-4282-b0ae-56ab00be62c3"
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Gatetables",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "7a5dea50-16ca-4be2-a0c4-b64579125157",
+          "workspaceId": "fe0aa301-c408-411a-81e3-201ccfa9250c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Bronze",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "Foreach",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "f178efdf-ad48-476e-8521-8e09e91d1290",
+          "workspaceId": "fe0aa301-c408-411a-81e3-201ccfa9250c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "silver",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "91c655d2-0553-4a4f-84de-85b489839ea3",
+          "workspaceId": "fe0aa301-c408-411a-81e3-201ccfa9250c"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "gold",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [
+          {
+            "activity": "silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
