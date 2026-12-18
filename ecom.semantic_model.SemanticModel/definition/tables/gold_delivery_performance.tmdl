@@ -1,0 +1,89 @@
+table gold_delivery_performance
+	lineageTag: 254781e6-4737-4128-b281-f920d8b6d518
+	sourceLineageTag: [gold].[gold_delivery_performance]
+
+	column order_month
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 7f5c78ea-a7a1-497e-89f6-bfca5738e249
+		sourceLineageTag: order_month
+		summarizeBy: none
+		sourceColumn: order_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: a2aee235-ac79-4a3a-aa1a-c2bb3e36cb49
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_delivered_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7b316ae4-fc83-47ba-8afb-707a9c9f22a4
+		sourceLineageTag: total_delivered_orders
+		summarizeBy: sum
+		sourceColumn: total_delivered_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ae763673-847d-4f42-89a1-e7594ac678d1
+		sourceLineageTag: on_time_orders
+		summarizeBy: sum
+		sourceColumn: on_time_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 68eae689-2eed-4011-a74a-2f183e54bd11
+		sourceLineageTag: late_orders
+		summarizeBy: sum
+		sourceColumn: late_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_delivery_pct
+		dataType: double
+		sourceProviderType: decimal(27, 2)
+		lineageTag: 0b7882dc-3f18-420f-89ad-1ae923145799
+		sourceLineageTag: on_time_delivery_pct
+		summarizeBy: sum
+		sourceColumn: on_time_delivery_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _gold_processed_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: aac62629-a655-4782-a2c7-59f9403ac7ba
+		sourceLineageTag: _gold_processed_at
+		summarizeBy: none
+		sourceColumn: _gold_processed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_delivery_performance = entity
+		mode: directLake
+		source
+			entityName: gold_delivery_performance
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

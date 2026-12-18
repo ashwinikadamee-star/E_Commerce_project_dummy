@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_bronze_processing"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c52f9cc1-89f0-a917-4bfb-50a1830fa64f"
+  }
+}

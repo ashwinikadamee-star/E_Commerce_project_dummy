@@ -1,0 +1,118 @@
+table gold_inventory_availability
+	lineageTag: 5e111a36-37e7-4380-89dc-6701ddb77f79
+	sourceLineageTag: [gold].[gold_inventory_availability]
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 5bcdc9c9-287f-4a0f-818a-4f1075c4663c
+		sourceLineageTag: snapshot_date
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 0b8441f1-6453-4359-9a84-d0d3049ec402
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 115f020a-c9b6-42b1-a44c-21c14192abb5
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 7596a892-c223-4588-93b1-5ae20468610a
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_code
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: ba0a675d-6ad6-46f3-ae68-6f8179da2a28
+		sourceLineageTag: warehouse_code
+		summarizeBy: none
+		sourceColumn: warehouse_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_hand_qty
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 33ada30c-3ae4-435a-abd1-9a49a85c6d8e
+		sourceLineageTag: on_hand_qty
+		summarizeBy: sum
+		sourceColumn: on_hand_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column reserved_qty
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 67094c5a-5ae2-4ecd-b057-e5375df460ad
+		sourceLineageTag: reserved_qty
+		summarizeBy: sum
+		sourceColumn: reserved_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column sellable_available_qty
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3494e098-f2cd-4ca7-b42f-eecc978735cc
+		sourceLineageTag: sellable_available_qty
+		summarizeBy: sum
+		sourceColumn: sellable_available_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_status
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 739ca6d1-a1fa-496a-bf18-6e11bdf193b6
+		sourceLineageTag: stock_status
+		summarizeBy: none
+		sourceColumn: stock_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_processed_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: d6ba89cb-eee6-4b42-b0a3-897237def4b5
+		sourceLineageTag: _gold_processed_at
+		summarizeBy: none
+		sourceColumn: _gold_processed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_inventory_availability = entity
+		mode: directLake
+		source
+			entityName: gold_inventory_availability
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
